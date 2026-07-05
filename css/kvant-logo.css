@@ -1,0 +1,22 @@
+/* Logo colors — same behavior as original Zitar SVG logo */
+.header__logo svg text {
+  fill: #095aa5;
+  transition: fill .6s cubic-bezier(.38, .005, .215, 1);
+}
+
+.header[data-theme=blue] .header__logo svg text,
+.header[data-theme=black] .header__logo svg text {
+  fill: #fff;
+}
+
+.header__logo:hover svg text,
+.header[data-theme=blue] .header__logo:hover svg text,
+.header[data-theme=black] .header__logo:hover svg text {
+  fill: #000;
+}
+
+.header__logo:active svg text,
+.header[data-theme=blue] .header__logo:active svg text,
+.header[data-theme=black] .header__logo:active svg text {
+  fill: #000;
+}

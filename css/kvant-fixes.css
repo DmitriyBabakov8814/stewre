@@ -1,0 +1,231 @@
+/* МЗ «Квант» — минимальные правки поверх оригинального Zitar (app.css) */
+
+/* Курсор на кликабельных элементах */
+a,
+button,
+.header__info-tel,
+.footer__link,
+.footer__price,
+.footer__social-link,
+.btn,
+.btn-back,
+.pd-itm,
+.modal__products-card,
+.modal__city-link,
+label.file,
+label.checkbox,
+input[type="submit"] {
+  cursor: pointer;
+}
+
+/* ── Футер: без лишних переносов на широких экранах ── */
+.footer__link {
+  white-space: nowrap;
+}
+
+.footer__email {
+  white-space: nowrap;
+}
+
+.footer__email br {
+  display: none !important;
+}
+
+.footer__dev {
+  display: none !important;
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.footer__social {
+  display: flex;
+  gap: 14px;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.footer__social-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.footer__social-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.footer__link.not_link {
+  font-size: inherit;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Заголовки услуг: как в Zitar — горизонтальный скролл, без ручных <br> ── */
+.first__top {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.first__item {
+  flex-shrink: 0;
+}
+
+.first__item .h1,
+.first__link.h1 {
+  font-size: clamp(2.2rem, 5vw, 6.5rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.025em !important;
+  white-space: nowrap;
+}
+
+/* Одиночные заголовки страниц (Продукция, Новости, Контакты) */
+.first__list .first__item:only-child .h1 {
+  white-space: nowrap;
+}
+
+/* ── Intro на главной ── */
+.intro__heading {
+  line-height: 1.06 !important;
+  font-size: clamp(2rem, 6.5vw, 7.5rem) !important;
+}
+
+.intro__heading br {
+  display: block;
+  margin-top: 0.08em;
+}
+
+/* ── Блок «Факты»: текст не перекрывается картинкой ── */
+.theses .theses__title.h2 {
+  font-size: clamp(1.6rem, 4vw, 4.5rem) !important;
+  line-height: 1.08 !important;
+  max-width: min(55%, 680px);
+}
+
+.theses__slider .swiper,
+.theses__slider .ts-img {
+  width: min(360px, 32vw) !important;
+  height: min(360px, 32vw) !important;
+}
+
+/* Новости / контакты: дата вместо номера */
+.theses__item .theses__count {
+  font-size: 14px;
+  opacity: 0.45;
+  letter-spacing: 0;
+}
+
+/* ── Адаптив: переносы только на узких экранах ── */
+@media (max-width: 900px) {
+  .first__item .h1,
+  .first__link.h1 {
+    font-size: clamp(1.8rem, 8vw, 3.2rem) !important;
+    white-space: normal;
+  }
+
+  .footer__link {
+    white-space: normal;
+  }
+
+  .theses .theses__title.h2 {
+    max-width: 100%;
+    font-size: clamp(1.4rem, 6vw, 2.4rem) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer__email {
+    white-space: normal;
+    font-size: clamp(1.2rem, 6vw, 2rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .intro__heading {
+    font-size: clamp(1.6rem, 9vw, 2.8rem) !important;
+  }
+}
+
+/* ── Модальное меню «Услуги»: линейные SVG вместо 3D-рендеров ── */
+.modal__products-card {
+  height: calc(7.5vw + 88px) !important;
+}
+
+.modal__products-text {
+  font-size: calc(0.92vw + 9px) !important;
+  line-height: calc(1.15vw + 13px) !important;
+}
+
+.modal__products-img {
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: auto !important;
+  width: auto !important;
+  padding: 0 5% 7% 0;
+  transform: none !important;
+}
+
+.modal__products-card:hover .modal__products-img {
+  transform: none !important;
+}
+
+.modal__products-img .modal__visual {
+  display: block;
+  width: clamp(64px, 12vw, 115px);
+  height: auto;
+  object-fit: contain;
+  opacity: 0.7;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.38, 0.005, 0.215, 1);
+}
+
+.modal__products-card:hover .modal__products-img .modal__visual {
+  opacity: 1;
+  transform: scale(1.04) translateY(-2px);
+}
+
+.modal__products-info {
+  padding: calc(1.1vw + 4px) !important;
+  padding-right: 34% !important;
+}
+
+.modal__products-item:nth-child(2) .modal__products-text {
+  font-size: clamp(0.7rem, 1.1vw, 1rem) !important;
+  letter-spacing: -0.03em;
+  line-height: 1.05 !important;
+}
+
+@media (max-width: 900px) {
+  .modal__products-card {
+    height: 100% !important;
+  }
+
+  .modal__products-info {
+    padding-right: calc(1.1vw + 4px) !important;
+  }
+
+  .modal__products-img {
+    opacity: 0.5;
+    padding: 0 4% 6% 0;
+  }
+
+  .modal__products-img .modal__visual {
+    width: clamp(56px, 22vw, 100px);
+  }
+}
